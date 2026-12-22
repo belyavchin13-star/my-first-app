@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Мой счётчик</title>
+<style>
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    padding-top: 80px;
+}
+h1 { font-size: 40px; }
+#count { font-size: 70px; }
+button {
+    background: white;
+    color: #764ba2;
+    border: none;
+    padding: 18px 30px;
+    border-radius: 15px;
+    font-size: 20px;
+    margin: 10px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>Мой счётчик кликов</h1>
+<div id="count">0</div>
+<p>🏆 Рекорд: <span id="record">0</span></p>
+
+<button onclick="addClick()">Нажми меня!</button>
+<button onclick="reset()">Сбросить</button>
+
+<script>
+let clicks = 0;
+let record = Number(localStorage.getItem("record")) || 0;
+
+document.getElementById("record").textContent = record;
+
+function addClick() {
+    clicks++;
+    document.getElementById("count").textContent = clicks;
+
+    if (clicks > record) {
+        record = clicks;
+        localStorage.setItem("record", record);
+        document.getElementById("record").textContent = record;
+    }
+}
+
+function reset() {
+    clicks = 0;
+    document.getElementById("count").textContent = 0;
+}
+</script>
+
+</body>
+</html>
